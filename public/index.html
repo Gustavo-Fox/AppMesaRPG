@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mesa de RPG</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Tela de entrada: por enquanto só pede o nome (login de verdade vem depois) -->
+  <div id="entrada">
+    <div class="entrada-caixa">
+      <h1>Mesa de RPG</h1>
+      <p>Como você quer ser chamado na mesa?</p>
+      <input id="campo-nome" type="text" maxlength="20" placeholder="Seu nome" autofocus>
+      <button id="botao-entrar">Entrar na mesa</button>
+    </div>
+  </div>
+
+  <div id="jogo">
+
+    <header class="topo">
+      <strong class="titulo">Campanha de teste</strong>
+      <span id="lista-online" class="online"></span>
+    </header>
+
+    <!-- Mapa (com a barra de ferramentas à esquerda) -->
+    <main class="mapa">
+      <nav class="ferramentas" aria-label="Ferramentas">
+        <button title="Mover (em breve)" disabled>Mover</button>
+        <button title="Régua (em breve)" disabled>Régua</button>
+        <button title="Desenho temporário (em breve)" disabled>Desenho</button>
+      </nav>
+      <p class="mapa-aviso">O mapa enviado pelo narrador vai aparecer aqui.</p>
+    </main>
+
+    <!-- Chat e rolagens -->
+    <section class="chat">
+      <div id="log" aria-live="polite"></div>
+      <div class="dados">
+        <button data-dado="d4">d4</button>
+        <button data-dado="d6">d6</button>
+        <button data-dado="d8">d8</button>
+        <button data-dado="d10">d10</button>
+        <button data-dado="d12">d12</button>
+        <button data-dado="d20">d20</button>
+        <button data-dado="d100">d100</button>
+      </div>
+      <div class="envio">
+        <input id="campo-chat" type="text" maxlength="500"
+               placeholder="Escreva uma mensagem ou role com /r 2d6+3">
+        <button id="botao-enviar">Enviar</button>
+      </div>
+    </section>
+
+    <!-- Painel de personagens (exemplo: dados de mentira por enquanto) -->
+    <aside class="painel">
+      <div class="abas">
+        <button class="aba ativa">Personagens</button>
+        <button class="aba" disabled>Itens</button>
+        <button class="aba" disabled>Notas</button>
+      </div>
+
+      <article class="personagem">
+        <div class="foto">A</div>
+        <div class="dados-pers">
+          <h2>Aria <small>(exemplo)</small></h2>
+          <div class="barra vida"><span style="width: 75%"></span><em>18 / 24</em></div>
+          <div class="barra mana"><span style="width: 60%"></span><em>6 / 10</em></div>
+          <ul class="tags">
+            <li title="Brilha no escuro">Espada Rúnica</li>
+            <li title="Protege contra fogo">Manto Cinzento</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="personagem">
+        <div class="foto">B</div>
+        <div class="dados-pers">
+          <h2>Borin <small>(exemplo)</small></h2>
+          <div class="barra vida"><span style="width: 30%"></span><em>9 / 30</em></div>
+          <div class="barra mana"><span style="width: 100%"></span><em>4 / 4</em></div>
+          <ul class="tags">
+            <li title="Pesado, mas resistente">Escudo de Ferro</li>
+          </ul>
+        </div>
+      </article>
+    </aside>
+
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>

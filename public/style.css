@@ -1,0 +1,210 @@
+/* Paleta: feltro de mesa de jogo, latão e pergaminho */
+:root {
+  --feltro: #15261f;
+  --painel: #1d332a;
+  --painel-2: #25413a;
+  --borda: #3a5a4d;
+  --texto: #e9e2cf;
+  --texto-suave: #a9b8ad;
+  --latao: #c9a24a;
+  --vida: #b9473b;
+  --mana: #4f86c6;
+  --fonte-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fonte-titulo: Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: var(--feltro);
+  color: var(--texto);
+  font: 15px/1.4 var(--fonte-ui);
+}
+
+button {
+  font: inherit;
+  color: var(--texto);
+  background: var(--painel-2);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--latao); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--latao); outline-offset: 2px; }
+
+input {
+  font: inherit;
+  color: var(--texto);
+  background: var(--feltro);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+/* ---------- Tela de entrada ---------- */
+#entrada {
+  position: fixed; inset: 0; z-index: 10;
+  display: grid; place-items: center;
+  background: var(--feltro);
+}
+.entrada-caixa {
+  width: min(360px, 90vw);
+  padding: 28px;
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  display: grid; gap: 12px;
+}
+.entrada-caixa h1 { margin: 0; font: 600 2rem var(--fonte-titulo); color: var(--latao); }
+.entrada-caixa p { margin: 0; color: var(--texto-suave); }
+.entrada-caixa button { background: var(--latao); color: #1b1608; border-color: var(--latao); font-weight: 600; }
+
+/* ---------- Layout da mesa (igual ao esboço) ---------- */
+#jogo {
+  height: 100%;
+  display: none;
+  grid-template-columns: 1fr 320px;
+  grid-template-rows: 44px 1fr 230px;
+  grid-template-areas:
+    "topo  topo"
+    "mapa  painel"
+    "chat  painel";
+  gap: 8px;
+  padding: 8px;
+}
+#jogo.visivel { display: grid; }
+
+.topo {
+  grid-area: topo;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 14px;
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+}
+.titulo { font: 600 1.1rem var(--fonte-titulo); color: var(--latao); }
+.online { color: var(--texto-suave); font-size: 0.85rem; }
+
+.mapa {
+  grid-area: mapa;
+  position: relative;
+  display: grid; place-items: center;
+  background: #0f1c17;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.mapa-aviso { color: var(--texto-suave); text-align: center; padding: 0 80px; }
+
+.ferramentas {
+  position: absolute; left: 10px; top: 10px; bottom: 10px;
+  width: 64px;
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 6px;
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+}
+.ferramentas button { padding: 8px 2px; font-size: 0.78rem; }
+
+/* ---------- Chat ---------- */
+.chat {
+  grid-area: chat;
+  display: flex; flex-direction: column;
+  min-height: 0;
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 8px;
+  gap: 8px;
+}
+#log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px; }
+.msg { margin: 0; overflow-wrap: anywhere; }
+.msg b { color: var(--latao); }
+.msg.sistema { color: var(--texto-suave); font-style: italic; font-size: 0.88rem; }
+.rolagem {
+  padding: 6px 10px;
+  background: var(--painel-2);
+  border-left: 3px solid var(--latao);
+  border-radius: 4px;
+}
+.rolagem .detalhe { color: var(--texto-suave); font-size: 0.85rem; }
+.rolagem .total { font: 700 1.4rem var(--fonte-titulo); color: var(--latao); margin-left: 6px; }
+
+.dados { display: flex; flex-wrap: wrap; gap: 6px; }
+.dados button { padding: 3px 10px; font-size: 0.85rem; }
+.envio { display: flex; gap: 6px; }
+.envio input { flex: 1; }
+
+/* ---------- Painel de personagens ---------- */
+.painel {
+  grid-area: painel;
+  display: flex; flex-direction: column; gap: 10px;
+  overflow-y: auto;
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 8px;
+}
+.abas { display: flex; gap: 4px; }
+.aba { flex: 1; padding: 6px 4px; font-size: 0.85rem; }
+.aba.ativa { border-color: var(--latao); color: var(--latao); }
+
+.personagem {
+  display: flex; gap: 10px;
+  padding: 10px;
+  background: var(--painel-2);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+}
+.foto {
+  flex: none;
+  width: 56px; height: 56px;
+  display: grid; place-items: center;
+  font: 700 1.6rem var(--fonte-titulo);
+  color: var(--latao);
+  background: var(--feltro);
+  border: 2px solid var(--latao);
+  border-radius: 50%;
+}
+.dados-pers { flex: 1; min-width: 0; }
+.dados-pers h2 { margin: 0 0 6px; font: 600 1.05rem var(--fonte-titulo); }
+.dados-pers small { color: var(--texto-suave); font: 0.75rem var(--fonte-ui); }
+
+.barra {
+  position: relative; height: 16px; margin-bottom: 5px;
+  background: var(--feltro);
+  border-radius: 999px; overflow: hidden;
+}
+.barra span { display: block; height: 100%; }
+.barra.vida span { background: var(--vida); }
+.barra.mana span { background: var(--mana); }
+.barra em {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font-style: normal; font-size: 0.72rem; font-weight: 600;
+  text-shadow: 0 1px 2px #000;
+}
+
+.tags { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+.tags li {
+  padding: 2px 9px;
+  font-size: 0.78rem;
+  color: var(--latao);
+  border: 1px solid var(--latao);
+  border-radius: 999px;
+  cursor: help;
+}
+
+/* ---------- Telas menores ---------- */
+@media (max-width: 800px) {
+  #jogo {
+    grid-template-columns: 1fr;
+    grid-template-rows: 44px 1fr 220px 200px;
+    grid-template-areas: "topo" "mapa" "chat" "painel";
+  }
+}
